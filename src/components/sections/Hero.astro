@@ -1,20 +1,27 @@
 ---
 import Button from '../ui/Button.astro';
+import Particles from '../ui/Particles.astro';
 ---
 
 <section class="relative flex min-h-screen items-center justify-center overflow-hidden pt-20">
-  <!-- Subtle gradient backdrop -->
-  <div
-    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(59,130,246,0.08)_0%,_transparent_70%)]"
-    aria-hidden="true"
-  ></div>
+  <!-- Aurora Gradient Background -->
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="aurora-blob aurora-blob-1"></div>
+    <div class="aurora-blob aurora-blob-2"></div>
+    <div class="aurora-blob aurora-blob-3"></div>
+    <!-- Edge fade mask -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_var(--color-bg)_75%)]"></div>
+  </div>
+
+  <!-- Floating Particles -->
+  <Particles count={18} />
 
   <div class="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
     <h1
       class="text-[36px] font-bold leading-[1.1] tracking-tight sm:text-[48px] md:text-[60px]"
     >
       Save Any Video in 2 Taps.
-      <span class="bg-gradient-to-r from-accent to-accent-hover bg-clip-text text-transparent">
+      <span class="gradient-text-animated">
         AI Organizes the Rest.
       </span>
     </h1>
@@ -25,7 +32,7 @@ import Button from '../ui/Button.astro';
     </p>
 
     <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-      <Button variant="primary" href="#early-access">
+      <Button variant="primary" href="#early-access" class="glow-btn">
         Get Early Access
       </Button>
       <Button variant="secondary" href="#how-it-works">
@@ -52,3 +59,43 @@ import Button from '../ui/Button.astro';
     </p>
   </div>
 </section>
+
+<style>
+  .aurora-blob {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    will-change: transform;
+  }
+
+  .aurora-blob-1 {
+    background: rgba(59, 130, 246, 0.3);
+    top: 10%;
+    left: 20%;
+    animation: auroraDrift1 14s ease-in-out infinite;
+  }
+
+  .aurora-blob-2 {
+    background: rgba(139, 92, 246, 0.25);
+    top: 30%;
+    right: 15%;
+    animation: auroraDrift2 16s ease-in-out infinite;
+  }
+
+  .aurora-blob-3 {
+    background: rgba(6, 182, 212, 0.2);
+    bottom: 15%;
+    left: 40%;
+    animation: auroraDrift3 18s ease-in-out infinite;
+  }
+
+  @media (max-width: 640px) {
+    .aurora-blob {
+      width: 300px;
+      height: 300px;
+    }
+  }
+</style>

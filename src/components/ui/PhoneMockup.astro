@@ -2,80 +2,96 @@
 ---
 
 <div
-  class="phone-mockup-wrapper"
+  class="phone-mockup-wrapper glow-halo"
   role="img"
   aria-label="Animated demonstration of saving a video with Reel Vault: share a video, it gets saved instantly, and AI organizes it into your library"
 >
-  <div class="phone-frame">
-    <div class="phone-notch"></div>
-    <div class="phone-screen">
-      <!-- Phase 1: Share Sheet -->
-      <div class="phase phase-share">
-        <div class="share-sheet">
-          <div class="share-sheet-handle"></div>
-          <p class="share-sheet-title">Share via</p>
-          <div class="share-apps">
-            <div class="share-app">
-              <div class="share-app-icon bg-accent/20 text-accent">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  <!-- Floating orbit icons -->
+  <div class="orbit-icon orbit-icon-1" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg>
+  </div>
+  <div class="orbit-icon orbit-icon-2" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+  </div>
+  <div class="orbit-icon orbit-icon-3" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+  </div>
+  <div class="orbit-icon orbit-icon-4" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+  </div>
+
+  <div class="phone-perspective">
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <!-- Phase 1: Share Sheet -->
+        <div class="phase phase-share">
+          <div class="share-sheet">
+            <div class="share-sheet-handle"></div>
+            <p class="share-sheet-title">Share via</p>
+            <div class="share-apps">
+              <div class="share-app">
+                <div class="share-app-icon bg-accent/20 text-accent">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                </div>
+                <span>Messages</span>
               </div>
-              <span>Messages</span>
-            </div>
-            <div class="share-app">
-              <div class="share-app-icon bg-green-500/20 text-green-400">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm16 2l-8 5-8-5"/></svg>
+              <div class="share-app">
+                <div class="share-app-icon bg-green-500/20 text-green-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm16 2l-8 5-8-5"/></svg>
+                </div>
+                <span>Mail</span>
               </div>
-              <span>Mail</span>
-            </div>
-            <div class="share-app share-app-vault">
-              <div class="share-app-icon bg-accent text-white tap-target">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm9 1a4 4 0 100 8 4 4 0 000-8zm0 2a2 2 0 110 4 2 2 0 010-4z"/></svg>
+              <div class="share-app share-app-vault">
+                <div class="share-app-icon bg-accent text-white tap-target">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm9 1a4 4 0 100 8 4 4 0 000-8zm0 2a2 2 0 110 4 2 2 0 010-4z"/></svg>
+                </div>
+                <span class="text-accent font-medium">Reel Vault</span>
               </div>
-              <span class="text-accent font-medium">Reel Vault</span>
-            </div>
-            <div class="share-app">
-              <div class="share-app-icon bg-purple-500/20 text-purple-400">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+              <div class="share-app">
+                <div class="share-app-icon bg-purple-500/20 text-purple-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+                </div>
+                <span>Copy</span>
               </div>
-              <span>Copy</span>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Phase 2: Save Confirmation -->
-      <div class="phase phase-save">
-        <div class="save-confirmation">
-          <div class="save-checkmark">
-            <svg viewBox="0 0 52 52" class="checkmark-svg">
-              <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none" stroke-width="2" />
-              <path class="checkmark-check" fill="none" d="M15 27l7 7 15-15" stroke-width="3" />
-            </svg>
+        <!-- Phase 2: Save Confirmation -->
+        <div class="phase phase-save">
+          <div class="save-confirmation">
+            <div class="save-checkmark">
+              <svg viewBox="0 0 52 52" class="checkmark-svg">
+                <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none" stroke-width="2" />
+                <path class="checkmark-check" fill="none" d="M15 27l7 7 15-15" stroke-width="3" />
+              </svg>
+            </div>
+            <p class="save-text">Saved!</p>
+            <p class="save-subtext">Added to your vault</p>
           </div>
-          <p class="save-text">Saved!</p>
-          <p class="save-subtext">Added to your vault</p>
         </div>
-      </div>
 
-      <!-- Phase 3: Organized Library -->
-      <div class="phase phase-library">
-        <div class="library-header">
-          <span class="library-title">My Vault</span>
-          <span class="library-count">24 videos</span>
-        </div>
-        <div class="library-categories">
-          <span class="category-tag active">All</span>
-          <span class="category-tag">Cooking</span>
-          <span class="category-tag">Tech</span>
-          <span class="category-tag">Music</span>
-        </div>
-        <div class="library-grid">
-          <div class="video-thumb thumb-1"><div class="thumb-play">&#9654;</div></div>
-          <div class="video-thumb thumb-2"><div class="thumb-play">&#9654;</div></div>
-          <div class="video-thumb thumb-3"><div class="thumb-play">&#9654;</div></div>
-          <div class="video-thumb thumb-4"><div class="thumb-play">&#9654;</div></div>
-          <div class="video-thumb thumb-5"><div class="thumb-play">&#9654;</div></div>
-          <div class="video-thumb thumb-6"><div class="thumb-play">&#9654;</div></div>
+        <!-- Phase 3: Organized Library -->
+        <div class="phase phase-library">
+          <div class="library-header">
+            <span class="library-title">My Vault</span>
+            <span class="library-count">24 videos</span>
+          </div>
+          <div class="library-categories">
+            <span class="category-tag active">All</span>
+            <span class="category-tag">Cooking</span>
+            <span class="category-tag">Tech</span>
+            <span class="category-tag">Music</span>
+          </div>
+          <div class="library-grid">
+            <div class="video-thumb thumb-1"><div class="thumb-play">&#9654;</div></div>
+            <div class="video-thumb thumb-2"><div class="thumb-play">&#9654;</div></div>
+            <div class="video-thumb thumb-3"><div class="thumb-play">&#9654;</div></div>
+            <div class="video-thumb thumb-4"><div class="thumb-play">&#9654;</div></div>
+            <div class="video-thumb thumb-5"><div class="thumb-play">&#9654;</div></div>
+            <div class="video-thumb thumb-6"><div class="thumb-play">&#9654;</div></div>
+          </div>
         </div>
       </div>
     </div>
@@ -88,6 +104,51 @@
     justify-content: center;
     align-items: center;
     padding: 1rem;
+    position: relative;
+  }
+
+  /* Orbit icons */
+  .orbit-icon {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(59, 130, 246, 0.7);
+    z-index: 5;
+  }
+
+  .orbit-icon-1 {
+    top: 5%;
+    right: 10%;
+    animation: orbitFloat1 4s ease-in-out infinite;
+  }
+
+  .orbit-icon-2 {
+    bottom: 15%;
+    left: 5%;
+    animation: orbitFloat2 5s ease-in-out infinite;
+  }
+
+  .orbit-icon-3 {
+    top: 40%;
+    right: 2%;
+    animation: orbitFloat3 4.5s ease-in-out infinite;
+  }
+
+  .orbit-icon-4 {
+    top: 20%;
+    left: 8%;
+    animation: orbitFloat4 5.5s ease-in-out infinite;
+  }
+
+  /* 3D perspective wrapper */
+  .phone-perspective {
+    perspective: 800px;
   }
 
   .phone-frame {
@@ -103,6 +164,12 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.05);
     overflow: hidden;
     padding: 12px;
+    transform: rotateY(-3deg);
+    transition: transform 0.4s ease;
+  }
+
+  .phone-frame:hover {
+    transform: rotateY(0deg);
   }
 
   .phone-notch {
@@ -395,5 +462,7 @@
     .checkmark-circle, .checkmark-check { animation: none; }
     .save-text, .save-subtext { animation: none; }
     .video-thumb { animation: none; opacity: 1; transform: none; }
+    .orbit-icon { animation: none; }
+    .phone-frame { transform: none; }
   }
 </style>

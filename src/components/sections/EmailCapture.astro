@@ -1,9 +1,13 @@
 ---
 import Button from '../ui/Button.astro';
+import Particles from '../ui/Particles.astro';
 ---
 
-<section class="py-20 md:py-28" aria-labelledby="early-access-heading">
-  <div class="mx-auto max-w-xl px-4 text-center sm:px-6">
+<section class="relative py-20 md:py-28 overflow-hidden" aria-labelledby="early-access-heading">
+  <!-- Background particles -->
+  <Particles count={12} />
+
+  <div class="relative mx-auto max-w-xl px-4 text-center sm:px-6">
     <div id="early-access" class="scroll-mt-24"></div>
     <h2
       id="early-access-heading"
@@ -69,6 +73,9 @@ import Button from '../ui/Button.astro';
         ></div>
       </form>
 
+      <!-- Confetti container -->
+      <div id="confetti-container" class="pointer-events-none fixed inset-0 z-50" aria-hidden="true"></div>
+
       <div
         id="form-success"
         class="mt-10 hidden rounded-2xl border border-accent/30 bg-accent/5 p-8"
@@ -101,6 +108,40 @@ import Button from '../ui/Button.astro';
 </section>
 
 <script>
+  // Confetti burst function
+  function launchConfetti() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const container = document.getElementById('confetti-container');
+    if (!container) return;
+
+    const colors = ['#3B82F6', '#8B5CF6', '#06B6D4', '#EC4899', '#F59E0B', '#10B981'];
+    const count = 40;
+
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('div');
+      const color = colors[i % colors.length];
+      const angle = (Math.random() * 360) * (Math.PI / 180);
+      const velocity = 300 + Math.random() * 400;
+      const x = Math.cos(angle) * velocity;
+      const y = Math.sin(angle) * velocity - 200;
+      const rotation = Math.random() * 720 - 360;
+      const size = 6 + Math.random() * 6;
+
+      piece.style.cssText = `
+        position:absolute;left:50%;top:50%;width:${size}px;height:${size}px;
+        background:${color};border-radius:${Math.random() > 0.5 ? '50%' : '2px'};
+        --x:${x}px;--y:${y}px;--r:${rotation}deg;
+        animation:confettiBurst 2.5s cubic-bezier(.15,.85,.35,1) forwards;
+      `;
+      container.appendChild(piece);
+    }
+
+    setTimeout(() => { container.innerHTML = ''; }, 4000);
+  }
+
+  // Form submission
   const form = document.getElementById('waitlist-form') as HTMLFormElement;
   const btnText = document.getElementById('btn-text')!;
   const btnSpinner = document.getElementById('btn-spinner')!;
@@ -137,6 +178,7 @@ import Button from '../ui/Button.astro';
         form.classList.add('hidden');
         successEl.classList.remove('hidden');
         successEl.focus();
+        launchConfetti();
       } else {
         throw new Error('Submission failed');
       }
@@ -149,3 +191,16 @@ import Button from '../ui/Button.astro';
     }
   });
 </script>
+
+<style is:global>
+  @keyframes confettiBurst {
+    0% {
+      transform: translate(0, 0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(var(--x), var(--y)) rotate(var(--r));
+      opacity: 0;
+    }
+  }
+</style>

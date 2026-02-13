@@ -24,25 +24,37 @@ const { title, description } = Astro.props;
     >
       Skip to main content
     </a>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
     <Navigation />
     <main id="main-content">
       <slot />
     </main>
     <Footer />
     <script>
-      // Nav glass effect on scroll
+      // Nav glass effect + scroll progress bar
       const nav = document.getElementById('main-nav');
-      if (nav) {
-        const onScroll = () => {
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const onScroll = () => {
+        if (nav) {
           if (window.scrollY > 20) {
             nav.classList.add('nav-scrolled');
           } else {
             nav.classList.remove('nav-scrolled');
           }
-        };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-      }
+        }
+        if (progressBar) {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+          progressBar.style.transform = `scaleX(${progress})`;
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
 
       // Scroll-triggered entrance animations
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,6 +76,76 @@ const { title, description } = Astro.props;
         // Show everything immediately for reduced motion
         document.querySelectorAll('[data-animate-on-scroll]').forEach((el) => {
           el.classList.add('animate-in');
+        });
+      }
+
+      // Card 3D tilt effect
+      if (!prefersReduced) {
+        document.querySelectorAll<HTMLElement>('[data-tilt-card]').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width;
+            const y = (e.clientY - rect.top) / rect.height;
+            const rotateX = (0.5 - y) * 10;
+            const rotateY = (x - 0.5) * 10;
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            card.style.setProperty('--spotlight-x', `${x * 100}%`);
+            card.style.setProperty('--spotlight-y', `${y * 100}%`);
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      // Stats count-up animation
+      const countEls = document.querySelectorAll<HTMLElement>('[data-count-up]');
+      if (countEls.length) {
+        const countObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target as HTMLElement;
+              const target = parseInt(el.dataset.target || '0', 10);
+              const suffix = el.dataset.suffix || '';
+              const duration = 1500;
+              const start = performance.now();
+              const animate = (now: number) => {
+                const elapsed = now - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(eased * target);
+                el.textContent = `${current}${suffix}`;
+                if (progress < 1) requestAnimationFrame(animate);
+              };
+              requestAnimationFrame(animate);
+              countObserver.unobserve(el);
+            }
+          });
+        }, { threshold: 0.3 });
+        countEls.forEach((el) => countObserver.observe(el));
+      }
+
+      // Mobile hamburger menu
+      const hamburger = document.getElementById('hamburger-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (hamburger && mobileMenu) {
+        const toggleMenu = (open?: boolean) => {
+          const isOpen = open ?? hamburger.getAttribute('aria-expanded') !== 'true';
+          hamburger.setAttribute('aria-expanded', String(isOpen));
+          hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+          mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        };
+        hamburger.addEventListener('click', () => toggleMenu());
+        mobileMenu.querySelector('.mobile-menu-backdrop')?.addEventListener('click', () => toggleMenu(false));
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => toggleMenu(false));
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+            toggleMenu(false);
+            hamburger.focus();
+          }
         });
       }
     </script>

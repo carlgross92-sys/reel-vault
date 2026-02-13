@@ -27,10 +27,141 @@ import Button from '../ui/Button.astro';
         </svg>
         <span class="text-lg font-bold">Reel Vault</span>
       </a>
-      <div class="flex items-center gap-3">
+
+      <!-- Desktop nav -->
+      <div class="hidden items-center gap-3 sm:flex">
         <Button variant="ghost" href="#how-it-works">How It Works</Button>
         <Button variant="primary" href="#early-access">Get Early Access</Button>
       </div>
+
+      <!-- Mobile hamburger button -->
+      <button
+        id="hamburger-btn"
+        class="relative flex h-10 w-10 items-center justify-center sm:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <span class="hamburger-line hamburger-line-1"></span>
+        <span class="hamburger-line hamburger-line-2"></span>
+        <span class="hamburger-line hamburger-line-3"></span>
+      </button>
     </div>
   </nav>
+
+  <!-- Mobile slide-in menu -->
+  <div
+    id="mobile-menu"
+    class="mobile-menu"
+    role="dialog"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+  >
+    <div class="mobile-menu-backdrop" aria-hidden="true"></div>
+    <div class="mobile-menu-panel">
+      <nav class="flex flex-col gap-6 p-8 pt-24">
+        <a href="#how-it-works" class="mobile-menu-link" style="--delay: 0;">How It Works</a>
+        <a href="#features-heading" class="mobile-menu-link" style="--delay: 1;">Features</a>
+        <a href="#faq-heading" class="mobile-menu-link" style="--delay: 2;">FAQ</a>
+        <a
+          href="#early-access"
+          class="mobile-menu-link mt-4 inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 font-semibold text-white glow-btn"
+          style="--delay: 3;"
+        >
+          Get Early Access
+        </a>
+      </nav>
+    </div>
+  </div>
 </header>
+
+<style>
+  /* Hamburger icon */
+  .hamburger-line {
+    position: absolute;
+    width: 20px;
+    height: 2px;
+    background: var(--color-text-primary);
+    border-radius: 1px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .hamburger-line-1 { transform: translateY(-6px); }
+  .hamburger-line-2 { transform: translateY(0); }
+  .hamburger-line-3 { transform: translateY(6px); }
+
+  /* Hamburger -> X morph */
+  [aria-expanded="true"] .hamburger-line-1 {
+    transform: translateY(0) rotate(45deg);
+  }
+
+  [aria-expanded="true"] .hamburger-line-2 {
+    opacity: 0;
+  }
+
+  [aria-expanded="true"] .hamburger-line-3 {
+    transform: translateY(0) rotate(-45deg);
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 39;
+    pointer-events: none;
+  }
+
+  .mobile-menu[aria-hidden="false"] {
+    pointer-events: auto;
+  }
+
+  .mobile-menu-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .mobile-menu[aria-hidden="false"] .mobile-menu-backdrop {
+    opacity: 1;
+  }
+
+  .mobile-menu-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 280px;
+    max-width: 80vw;
+    background: var(--color-bg-elevated);
+    border-left: 1px solid var(--color-border);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .mobile-menu[aria-hidden="false"] .mobile-menu-panel {
+    transform: translateX(0);
+  }
+
+  .mobile-menu-link {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease, color 0.2s ease;
+    transition-delay: calc(var(--delay) * 0.05s);
+  }
+
+  .mobile-menu-link:hover {
+    color: var(--color-accent);
+  }
+
+  .mobile-menu[aria-hidden="false"] .mobile-menu-link {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: calc(0.15s + var(--delay) * 0.05s);
+  }
+</style>

@@ -10,13 +10,44 @@ interface Props {
 const { icon, title, description } = Astro.props;
 ---
 
-<div
-  class="rounded-2xl border border-border bg-bg-card p-6 md:p-8 transition-colors hover:border-accent/30"
-  data-animate-on-scroll
->
-  <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent">
-    <Icon name={icon as any} size={24} />
+<div class="card-tilt-wrapper" style="perspective: 800px;">
+  <div
+    class="glow-card rounded-2xl border border-border bg-bg-card p-6 md:p-8 transition-colors relative overflow-hidden"
+    data-animate-on-scroll
+    data-tilt-card
+  >
+    <!-- Spotlight overlay that follows cursor -->
+    <div class="tilt-spotlight" aria-hidden="true"></div>
+
+    <div class="relative z-10">
+      <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent">
+        <Icon name={icon as any} size={24} />
+      </div>
+      <h3 class="mb-2 text-lg font-semibold text-text-primary">{title}</h3>
+      <p class="text-text-secondary leading-relaxed">{description}</p>
+    </div>
   </div>
-  <h3 class="mb-2 text-lg font-semibold text-text-primary">{title}</h3>
-  <p class="text-text-secondary leading-relaxed">{description}</p>
 </div>
+
+<style>
+  .card-tilt-wrapper {
+    will-change: transform;
+  }
+
+  [data-tilt-card] {
+    transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .tilt-spotlight {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgba(59, 130, 246, 0.08) 0%, transparent 60%);
+  }
+
+  [data-tilt-card]:hover .tilt-spotlight {
+    opacity: 1;
+  }
+</style>

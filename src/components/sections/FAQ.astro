@@ -1,0 +1,78 @@
+---
+const faqs = [
+  {
+    question: 'How does Reel Vault save videos?',
+    answer: 'Reel Vault uses your device\'s native share sheet. When you see a video you want to save, tap the share button in any app and select Reel Vault. We save the link and metadata — the video stays hosted on its original platform.',
+  },
+  {
+    question: 'Is my data private?',
+    answer: 'Absolutely. Your collection is stored locally on your device. We never upload, track, or analyze your saved videos. There are no accounts, no servers storing your data, and no ads. Your library is yours alone.',
+  },
+  {
+    question: 'Which platforms are supported?',
+    answer: 'Any app with a share button works with Reel Vault — YouTube, TikTok, Instagram, X (Twitter), Reddit, Vimeo, and dozens more. If you can share a link, Reel Vault can save it.',
+  },
+  {
+    question: 'How does the AI organization work?',
+    answer: 'Our on-device AI analyzes video metadata (title, description, platform) to automatically sort videos into smart categories like Cooking, Tech, Music, and more. It learns your preferences over time — and it all runs locally on your device.',
+  },
+  {
+    question: 'Is Reel Vault free?',
+    answer: 'Reel Vault is completely free during the beta period. No credit card required, no hidden fees. We\'ll announce pricing details before the beta ends, and early adopters will get special perks.',
+  },
+  {
+    question: 'When will Reel Vault launch?',
+    answer: 'We\'re currently in closed beta. Join the waitlist above to get early access. We\'re rolling out invites gradually to ensure a smooth experience for everyone.',
+  },
+];
+---
+
+<section class="py-20 md:py-28" aria-labelledby="faq-heading">
+  <div class="mx-auto max-w-2xl px-4 sm:px-6">
+    <h2
+      id="faq-heading"
+      class="text-[30px] md:text-[40px] font-semibold leading-tight tracking-tight text-text-primary text-center mb-4"
+      data-animate-on-scroll
+    >
+      Frequently Asked Questions
+    </h2>
+    <p class="text-base md:text-lg text-text-secondary text-center mb-12" data-animate-on-scroll>
+      Everything you need to know about Reel Vault.
+    </p>
+
+    <div class="space-y-3">
+      {faqs.map((faq) => (
+        <details
+          class="faq-item rounded-xl border border-border bg-bg-card transition-all duration-300"
+          data-animate-on-scroll
+        >
+          <summary class="flex items-center justify-between gap-4 p-5 md:p-6 text-text-primary font-medium text-base md:text-lg">
+            <span>{faq.question}</span>
+            <svg
+              class="faq-chevron shrink-0 text-text-tertiary"
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="faq-content">
+            <div>
+              <p class="px-5 pb-5 md:px-6 md:pb-6 text-text-secondary leading-relaxed">
+                {faq.answer}
+              </p>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
