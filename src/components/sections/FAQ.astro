@@ -27,7 +27,7 @@ const faqs = [
 ];
 ---
 
-<section class="py-20 md:py-28" aria-labelledby="faq-heading">
+<section class="py-20 md:py-28 section-divider" aria-labelledby="faq-heading">
   <div class="mx-auto max-w-2xl px-4 sm:px-6">
     <h2
       id="faq-heading"
@@ -41,10 +41,11 @@ const faqs = [
     </p>
 
     <div class="space-y-3">
-      {faqs.map((faq) => (
+      {faqs.map((faq, i) => (
         <details
           class="faq-item rounded-xl border border-border bg-bg-card transition-all duration-300"
           data-animate-on-scroll
+          style={`transition-delay: ${i * 50}ms`}
         >
           <summary class="flex items-center justify-between gap-4 p-5 md:p-6 text-text-primary font-medium text-base md:text-lg">
             <span>{faq.question}</span>

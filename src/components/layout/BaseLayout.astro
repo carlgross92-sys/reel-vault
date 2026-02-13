@@ -159,6 +159,9 @@ const { title, description } = Astro.props;
         opacity: 1;
         transform: translateY(0);
       }
+      [data-animate-on-scroll][data-animate-delay="150"] {
+        transition-delay: 150ms;
+      }
       @media (prefers-reduced-motion: reduce) {
         [data-animate-on-scroll] {
           opacity: 1;

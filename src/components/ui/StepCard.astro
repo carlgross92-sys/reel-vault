@@ -11,17 +11,55 @@ interface Props {
 const { step, icon, title, description } = Astro.props;
 ---
 
-<div class="flex flex-col items-center text-center" data-animate-on-scroll>
-  <div class="relative mb-4">
-    <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-accent/10 text-accent">
-      <Icon name={icon as any} size={28} />
+<div class="step-tilt-wrapper" style="perspective: 800px;">
+  <div
+    class="glow-card rounded-2xl border border-border bg-bg-card p-6 md:p-8 transition-colors relative overflow-hidden flex flex-col items-center text-center lg:flex-row lg:text-left lg:items-start lg:gap-5"
+    data-animate-on-scroll
+    data-tilt-card
+  >
+    <!-- Spotlight overlay that follows cursor -->
+    <div class="tilt-spotlight" aria-hidden="true"></div>
+
+    <div class="relative z-10 flex flex-col items-center lg:items-start">
+      <div class="relative mb-4">
+        <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-accent/10 text-accent">
+          <Icon name={icon as any} size={28} />
+        </div>
+        <span
+          class="step-badge absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-accent text-xs font-bold text-white"
+        >
+          {step}
+        </span>
+      </div>
+      <h3 class="mb-2 text-lg font-semibold text-text-primary">{title}</h3>
+      <p class="text-text-secondary leading-relaxed max-w-xs">{description}</p>
     </div>
-    <span
-      class="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-accent text-xs font-bold text-white"
-    >
-      {step}
-    </span>
   </div>
-  <h3 class="mb-2 text-lg font-semibold text-text-primary">{title}</h3>
-  <p class="text-text-secondary leading-relaxed max-w-xs">{description}</p>
 </div>
+
+<style>
+  .step-tilt-wrapper {
+    will-change: transform;
+  }
+
+  [data-tilt-card] {
+    transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .tilt-spotlight {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgba(59, 130, 246, 0.08) 0%, transparent 60%);
+  }
+
+  [data-tilt-card]:hover .tilt-spotlight {
+    opacity: 1;
+  }
+
+  .step-badge {
+    animation: stepPulse 2.5s ease-in-out infinite;
+  }
+</style>

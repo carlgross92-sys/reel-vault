@@ -219,3 +219,69 @@
 .faq-content > div {
   overflow: hidden;
 }
+
+/* === Section Dividers === */
+.section-divider {
+  position: relative;
+}
+
+.section-divider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(80%, 600px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.2), transparent);
+  pointer-events: none;
+}
+
+/* === Step Number Pulse === */
+@keyframes stepPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
+}
+
+/* === FAQ Hover === */
+.faq-item:not([open]) {
+  cursor: pointer;
+}
+
+.faq-item:not([open]):hover {
+  border-color: rgba(59, 130, 246, 0.15);
+  transform: translateY(-1px);
+}
+
+/* === Footer Animated Links === */
+.footer-link {
+  position: relative;
+}
+
+.footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.footer-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* === Back to Top Bounce === */
+@keyframes bounceUp {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.back-to-top:hover {
+  animation: bounceUp 0.6s ease infinite;
+}

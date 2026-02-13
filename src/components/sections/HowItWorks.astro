@@ -14,26 +14,32 @@ import PhoneMockup from '../ui/PhoneMockup.astro';
     <div id="how-it-works-heading" class="sr-only">How It Works</div>
 
     <div class="grid gap-16 lg:grid-cols-2 lg:gap-12 items-center">
-      <!-- Steps -->
-      <div class="grid gap-10 sm:grid-cols-3 lg:grid-cols-1 lg:gap-8">
-        <StepCard
-          step={1}
-          icon="share"
-          title="Share"
-          description="See a video you love? Tap share in any app and pick Reel Vault."
-        />
-        <StepCard
-          step={2}
-          icon="check"
-          title="Save"
-          description="The video link is instantly saved to your private vault. That's it."
-        />
-        <StepCard
-          step={3}
-          icon="sparkles"
-          title="Organize"
-          description="AI analyzes the video and auto-sorts it into smart categories."
-        />
+      <!-- Steps with connectors -->
+      <div class="steps-container grid gap-10 sm:grid-cols-3 lg:grid-cols-1 lg:gap-0">
+        <div class="step-wrapper">
+          <StepCard
+            step={1}
+            icon="share"
+            title="Share"
+            description="See a video you love? Tap share in any app and pick Reel Vault."
+          />
+        </div>
+        <div class="step-wrapper">
+          <StepCard
+            step={2}
+            icon="check"
+            title="Save"
+            description="The video link is instantly saved to your private vault. That's it."
+          />
+        </div>
+        <div class="step-wrapper step-wrapper-last">
+          <StepCard
+            step={3}
+            icon="sparkles"
+            title="Organize"
+            description="AI analyzes the video and auto-sorts it into smart categories."
+          />
+        </div>
       </div>
 
       <!-- Phone Mockup -->
@@ -47,3 +53,38 @@ import PhoneMockup from '../ui/PhoneMockup.astro';
     </p>
   </div>
 </section>
+
+<style>
+  /* Vertical dashed connector between steps — visible only on lg */
+  @media (min-width: 1024px) {
+    .steps-container {
+      gap: 0;
+    }
+
+    .step-wrapper {
+      position: relative;
+      padding-bottom: 2rem;
+    }
+
+    .step-wrapper:not(.step-wrapper-last)::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 2rem;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(59, 130, 246, 0.3) 0px,
+        rgba(59, 130, 246, 0.3) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+    }
+
+    .step-wrapper-last {
+      padding-bottom: 0;
+    }
+  }
+</style>

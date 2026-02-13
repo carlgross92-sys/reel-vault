@@ -1,0 +1,107 @@
+---
+const testimonials = [
+  {
+    quote: "I used to lose track of videos constantly. Now I just share to Reel Vault and it's organized before I even think about it.",
+    name: 'Alex M.',
+    initials: 'AM',
+    role: 'Beta Tester',
+  },
+  {
+    quote: "The AI sorting is genuinely impressive. It correctly categorized 90% of my saved cooking and tech videos without any input from me.",
+    name: 'Sarah K.',
+    initials: 'SK',
+    role: 'Beta Tester',
+  },
+  {
+    quote: "Finally, an app that respects my privacy. Everything stays on my device and the two-tap save flow is addictive.",
+    name: 'Jordan R.',
+    initials: 'JR',
+    role: 'Beta Tester',
+  },
+];
+---
+
+<section class="py-20 md:py-28" aria-labelledby="testimonials-heading">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center mb-12 md:mb-16">
+      <h2
+        id="testimonials-heading"
+        class="text-[30px] md:text-[40px] font-semibold leading-tight tracking-tight text-text-primary"
+        data-animate-on-scroll
+      >
+        Loved by Early Users
+      </h2>
+      <p class="mt-4 text-base md:text-lg text-text-secondary" data-animate-on-scroll data-animate-delay="150">
+        Hear from people already using Reel Vault.
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {testimonials.map((t) => (
+        <div class="testimonial-tilt-wrapper" style="perspective: 800px;">
+          <div
+            class="glow-card rounded-2xl border border-border bg-bg-card p-6 md:p-8 transition-colors relative overflow-hidden"
+            data-animate-on-scroll
+            data-tilt-card
+          >
+            <!-- Spotlight overlay -->
+            <div class="tilt-spotlight" aria-hidden="true"></div>
+
+            <div class="relative z-10">
+              <!-- Decorative quote mark -->
+              <div class="quote-mark" aria-hidden="true">"</div>
+
+              <blockquote class="mt-2 text-text-secondary leading-relaxed">
+                {t.quote}
+              </blockquote>
+
+              <div class="mt-6 flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-accent text-sm font-bold">
+                  {t.initials}
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-text-primary">{t.name}</p>
+                  <p class="text-xs text-text-tertiary">{t.role}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonial-tilt-wrapper {
+    will-change: transform;
+  }
+
+  [data-tilt-card] {
+    transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .tilt-spotlight {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgba(59, 130, 246, 0.08) 0%, transparent 60%);
+  }
+
+  [data-tilt-card]:hover .tilt-spotlight {
+    opacity: 1;
+  }
+
+  .quote-mark {
+    font-size: 3rem;
+    line-height: 1;
+    font-weight: 700;
+    background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0.5;
+  }
+</style>

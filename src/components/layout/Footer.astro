@@ -2,7 +2,10 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-border bg-bg py-12" role="contentinfo">
+<footer class="footer-premium bg-bg-elevated pt-12 pb-8 relative" role="contentinfo">
+  <!-- Gradient top border -->
+  <div class="footer-gradient-border" aria-hidden="true"></div>
+
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
       <div class="flex items-center gap-2">
@@ -24,12 +27,54 @@ const year = new Date().getFullYear();
         <span class="font-semibold text-text-primary">Reel Vault</span>
       </div>
       <div class="flex items-center gap-6 text-sm text-text-tertiary">
-        <a href="#" class="transition-colors hover:text-text-secondary">Privacy Policy</a>
-        <a href="#" class="transition-colors hover:text-text-secondary">Terms of Service</a>
+        <a href="#" class="footer-link transition-colors hover:text-text-secondary">Privacy Policy</a>
+        <a href="#" class="footer-link transition-colors hover:text-text-secondary">Terms of Service</a>
       </div>
     </div>
-    <p class="mt-8 text-center text-sm text-text-tertiary">
-      &copy; {year} Reel Vault. All rights reserved.
-    </p>
+
+    <div class="mt-8 flex flex-col items-center gap-4">
+      <p class="text-sm text-text-tertiary text-center">
+        Save smarter. <span class="gradient-text-animated">Watch later.</span>
+      </p>
+      <p class="text-sm text-text-tertiary text-center">
+        &copy; {year} Reel Vault. All rights reserved.
+      </p>
+    </div>
+
+    <!-- Back to top -->
+    <div class="mt-6 flex justify-center">
+      <a
+        href="#main-content"
+        class="back-to-top inline-flex items-center gap-1.5 text-xs text-text-tertiary transition-colors hover:text-accent"
+        aria-label="Back to top"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 15l-6-6-6 6" />
+        </svg>
+        Back to top
+      </a>
+    </div>
   </div>
 </footer>
+
+<style>
+  .footer-gradient-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #3B82F6, #8B5CF6, transparent);
+  }
+</style>
