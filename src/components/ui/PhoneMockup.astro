@@ -1,0 +1,399 @@
+---
+---
+
+<div
+  class="phone-mockup-wrapper"
+  role="img"
+  aria-label="Animated demonstration of saving a video with Reel Vault: share a video, it gets saved instantly, and AI organizes it into your library"
+>
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <!-- Phase 1: Share Sheet -->
+      <div class="phase phase-share">
+        <div class="share-sheet">
+          <div class="share-sheet-handle"></div>
+          <p class="share-sheet-title">Share via</p>
+          <div class="share-apps">
+            <div class="share-app">
+              <div class="share-app-icon bg-accent/20 text-accent">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              </div>
+              <span>Messages</span>
+            </div>
+            <div class="share-app">
+              <div class="share-app-icon bg-green-500/20 text-green-400">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm16 2l-8 5-8-5"/></svg>
+              </div>
+              <span>Mail</span>
+            </div>
+            <div class="share-app share-app-vault">
+              <div class="share-app-icon bg-accent text-white tap-target">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm9 1a4 4 0 100 8 4 4 0 000-8zm0 2a2 2 0 110 4 2 2 0 010-4z"/></svg>
+              </div>
+              <span class="text-accent font-medium">Reel Vault</span>
+            </div>
+            <div class="share-app">
+              <div class="share-app-icon bg-purple-500/20 text-purple-400">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <span>Copy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2: Save Confirmation -->
+      <div class="phase phase-save">
+        <div class="save-confirmation">
+          <div class="save-checkmark">
+            <svg viewBox="0 0 52 52" class="checkmark-svg">
+              <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none" stroke-width="2" />
+              <path class="checkmark-check" fill="none" d="M15 27l7 7 15-15" stroke-width="3" />
+            </svg>
+          </div>
+          <p class="save-text">Saved!</p>
+          <p class="save-subtext">Added to your vault</p>
+        </div>
+      </div>
+
+      <!-- Phase 3: Organized Library -->
+      <div class="phase phase-library">
+        <div class="library-header">
+          <span class="library-title">My Vault</span>
+          <span class="library-count">24 videos</span>
+        </div>
+        <div class="library-categories">
+          <span class="category-tag active">All</span>
+          <span class="category-tag">Cooking</span>
+          <span class="category-tag">Tech</span>
+          <span class="category-tag">Music</span>
+        </div>
+        <div class="library-grid">
+          <div class="video-thumb thumb-1"><div class="thumb-play">&#9654;</div></div>
+          <div class="video-thumb thumb-2"><div class="thumb-play">&#9654;</div></div>
+          <div class="video-thumb thumb-3"><div class="thumb-play">&#9654;</div></div>
+          <div class="video-thumb thumb-4"><div class="thumb-play">&#9654;</div></div>
+          <div class="video-thumb thumb-5"><div class="thumb-play">&#9654;</div></div>
+          <div class="video-thumb thumb-6"><div class="thumb-play">&#9654;</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .phone-mockup-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  .phone-frame {
+    position: relative;
+    width: 220px;
+    aspect-ratio: 9 / 19.5;
+    background: #12121A;
+    border-radius: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 25px 50px -12px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    padding: 12px;
+  }
+
+  .phone-notch {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 22px;
+    background: #0A0A0F;
+    border-radius: 0 0 16px 16px;
+    z-index: 10;
+  }
+
+  .phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #0A0A0F;
+  }
+
+  .phase {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation-fill-mode: forwards;
+    animation-timing-function: ease-in-out;
+  }
+
+  .phase-share {
+    animation: showShare 8s infinite;
+  }
+
+  .phase-save {
+    animation: showSave 8s infinite;
+  }
+
+  .phase-library {
+    animation: showLibrary 8s infinite;
+  }
+
+  @keyframes showShare {
+    0% { opacity: 1; }
+    28% { opacity: 1; }
+    33% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes showSave {
+    0% { opacity: 0; }
+    33% { opacity: 1; }
+    58% { opacity: 1; }
+    63% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes showLibrary {
+    0% { opacity: 0; }
+    63% { opacity: 1; }
+    95% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* Share Sheet */
+  .share-sheet {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #1A1A25;
+    border-radius: 16px 16px 0 0;
+    padding: 12px;
+    animation: slideUp 8s infinite;
+  }
+
+  @keyframes slideUp {
+    0% { transform: translateY(100%); }
+    5% { transform: translateY(0); }
+    28% { transform: translateY(0); }
+    33% { transform: translateY(100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  .share-sheet-handle {
+    width: 32px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    margin: 0 auto 10px;
+  }
+
+  .share-sheet-title {
+    font-size: 12px;
+    color: #A0A0B5;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .share-apps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .share-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 9px;
+    color: #A0A0B5;
+  }
+
+  .share-app-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .share-app-vault .tap-target {
+    animation: tapPulse 8s infinite;
+  }
+
+  @keyframes tapPulse {
+    0%, 12% { transform: scale(1); box-shadow: none; }
+    15% { transform: scale(0.9); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3); }
+    18% { transform: scale(1); box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+    100% { transform: scale(1); box-shadow: none; }
+  }
+
+  /* Save Confirmation */
+  .save-confirmation {
+    text-align: center;
+  }
+
+  .save-checkmark {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+  }
+
+  .checkmark-svg {
+    width: 52px;
+    height: 52px;
+  }
+
+  .checkmark-circle {
+    stroke: #3B82F6;
+    stroke-dasharray: 150;
+    stroke-dashoffset: 150;
+    animation: drawCircle 8s infinite;
+  }
+
+  .checkmark-check {
+    stroke: #3B82F6;
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+    animation: drawCheck 8s infinite;
+  }
+
+  @keyframes drawCircle {
+    0%, 33% { stroke-dashoffset: 150; }
+    42% { stroke-dashoffset: 0; }
+    58% { stroke-dashoffset: 0; }
+    63% { stroke-dashoffset: 150; }
+    100% { stroke-dashoffset: 150; }
+  }
+
+  @keyframes drawCheck {
+    0%, 38% { stroke-dashoffset: 50; }
+    46% { stroke-dashoffset: 0; }
+    58% { stroke-dashoffset: 0; }
+    63% { stroke-dashoffset: 50; }
+    100% { stroke-dashoffset: 50; }
+  }
+
+  .save-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: #F0F0F5;
+    animation: fadeText 8s infinite;
+  }
+
+  .save-subtext {
+    font-size: 12px;
+    color: #A0A0B5;
+    margin-top: 4px;
+    animation: fadeText 8s infinite;
+  }
+
+  @keyframes fadeText {
+    0%, 38% { opacity: 0; }
+    44% { opacity: 1; }
+    58% { opacity: 1; }
+    63% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* Library */
+  .library-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 12px 8px;
+  }
+
+  .library-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #F0F0F5;
+  }
+
+  .library-count {
+    font-size: 11px;
+    color: #6B6B80;
+  }
+
+  .library-categories {
+    display: flex;
+    gap: 6px;
+    padding: 4px 12px 10px;
+    overflow: hidden;
+  }
+
+  .category-tag {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #A0A0B5;
+    white-space: nowrap;
+  }
+
+  .category-tag.active {
+    background: #3B82F6;
+    color: white;
+  }
+
+  .library-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    padding: 0 12px;
+  }
+
+  .video-thumb {
+    aspect-ratio: 16 / 10;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .thumb-play {
+    font-size: 10px;
+    color: white;
+    opacity: 0.7;
+  }
+
+  .thumb-1 { background: linear-gradient(135deg, #3B82F6, #1d4ed8); animation: thumbIn 8s infinite; animation-delay: 0s; }
+  .thumb-2 { background: linear-gradient(135deg, #8B5CF6, #6d28d9); animation: thumbIn 8s infinite; animation-delay: 0.1s; }
+  .thumb-3 { background: linear-gradient(135deg, #EC4899, #be185d); animation: thumbIn 8s infinite; animation-delay: 0.2s; }
+  .thumb-4 { background: linear-gradient(135deg, #10B981, #047857); animation: thumbIn 8s infinite; animation-delay: 0.3s; }
+  .thumb-5 { background: linear-gradient(135deg, #F59E0B, #b45309); animation: thumbIn 8s infinite; animation-delay: 0.4s; }
+  .thumb-6 { background: linear-gradient(135deg, #EF4444, #b91c1c); animation: thumbIn 8s infinite; animation-delay: 0.5s; }
+
+  @keyframes thumbIn {
+    0%, 65% { opacity: 0; transform: scale(0.8); }
+    72% { opacity: 1; transform: scale(1); }
+    95% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.8); }
+  }
+
+  /* Reduced motion: show static library view */
+  @media (prefers-reduced-motion: reduce) {
+    .phase { animation: none; }
+    .phase-share, .phase-save { opacity: 0; }
+    .phase-library { opacity: 1; }
+    .share-sheet { animation: none; }
+    .share-app-vault .tap-target { animation: none; }
+    .checkmark-circle, .checkmark-check { animation: none; }
+    .save-text, .save-subtext { animation: none; }
+    .video-thumb { animation: none; opacity: 1; transform: none; }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import Button from '../ui/Button.astro';
+---
+
+<header>
+  <nav
+    id="main-nav"
+    class="fixed top-0 left-0 right-0 z-40 border-b border-transparent bg-transparent transition-all duration-300"
+    aria-label="Main navigation"
+  >
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+      <a href="/" class="flex items-center gap-2 text-text-primary" aria-label="Reel Vault home">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="text-accent"
+          aria-hidden="true"
+        >
+          <path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm9 1a4 4 0 100 8 4 4 0 000-8zm0 2a2 2 0 110 4 2 2 0 010-4z" />
+        </svg>
+        <span class="text-lg font-bold">Reel Vault</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <Button variant="ghost" href="#how-it-works">How It Works</Button>
+        <Button variant="primary" href="#early-access">Get Early Access</Button>
+      </div>
+    </div>
+  </nav>
+</header>

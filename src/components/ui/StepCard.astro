@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  step: number;
+  icon: string;
+  title: string;
+  description: string;
+}
+
+const { step, icon, title, description } = Astro.props;
+---
+
+<div class="flex flex-col items-center text-center" data-animate-on-scroll>
+  <div class="relative mb-4">
+    <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-accent/10 text-accent">
+      <Icon name={icon as any} size={28} />
+    </div>
+    <span
+      class="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-accent text-xs font-bold text-white"
+    >
+      {step}
+    </span>
+  </div>
+  <h3 class="mb-2 text-lg font-semibold text-text-primary">{title}</h3>
+  <p class="text-text-secondary leading-relaxed max-w-xs">{description}</p>
+</div>

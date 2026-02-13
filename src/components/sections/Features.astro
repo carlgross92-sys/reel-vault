@@ -1,0 +1,32 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import FeatureCard from '../ui/FeatureCard.astro';
+---
+
+<section class="py-20 md:py-28" aria-labelledby="features-heading">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHeading
+      title="Built Different"
+      subtitle="Privacy, simplicity, and intelligence — without compromise."
+    />
+    <div id="features-heading" class="sr-only">Features</div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      <FeatureCard
+        icon="shield"
+        title="Your Videos, Your Rules"
+        description="Your collection never leaves your device. No tracking, no ads, no data harvesting. We can't see your videos even if we wanted to."
+      />
+      <FeatureCard
+        icon="tap"
+        title="Two Taps. That's It."
+        description="Share → Reel Vault. Done. No accounts to create, no folders to manage, no complicated UI. It just works."
+      />
+      <FeatureCard
+        icon="sparkles"
+        title="AI That Actually Helps"
+        description="Smart categorization that learns your taste. Cooking videos go to Cooking, tech reviews to Tech. No manual sorting ever."
+      />
+    </div>
+  </div>
+</section>
